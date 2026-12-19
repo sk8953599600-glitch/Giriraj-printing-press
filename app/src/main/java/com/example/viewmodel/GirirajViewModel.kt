@@ -176,22 +176,6 @@ class GirirajViewModel @JvmOverloads constructor(
     private val _isSyncingInstagram = MutableStateFlow(false)
     val isSyncingInstagram: StateFlow<Boolean> = _isSyncingInstagram.asStateFlow()
 
-    // Direct Instagram Integration Flows
-    val instagramAccount: StateFlow<InstagramAccountEntity> = MutableStateFlow(InstagramAccountEntity()).also { mapped ->
-        viewModelScope.launch {
-            repository.instagramAccount.collect { if (it != null) mapped.value = it }
-        }
-    }
-
-    val allInstagramReels: StateFlow<List<InstagramReelEntity>> = repository.allInstagramReels
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    val visibleInstagramReels: StateFlow<List<InstagramReelEntity>> = repository.visibleInstagramReels
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
-
-    private val _isSyncingInstagram = MutableStateFlow(false)
-    val isSyncingInstagram: StateFlow<Boolean> = _isSyncingInstagram.asStateFlow()
-
     val isAdminLoggedIn: StateFlow<Boolean> = sessionStore.isLoggedIn
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
 
